@@ -4,7 +4,12 @@
   "title": "Shopify Store Catalog & Pricing Scraper",
   "description": "Export public Shopify catalogs, variant prices, discounts, and stock status across stores and collections.",
   "version": "1.0",
+  "buildTag": "latest",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
   "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
   "input": "./input_schema.json",
   "output": "./output_schema.json",
   "storages": {
