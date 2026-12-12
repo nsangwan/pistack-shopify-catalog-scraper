@@ -1,0 +1,257 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Store domain and Shopify product ID joined with a colon."
+      },
+      "storeDomain": {
+        "type": "string"
+      },
+      "storeName": {
+        "type": "string"
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Currency reported by the storefront metadata when available."
+      },
+      "productId": {
+        "type": "string",
+        "description": "Shopify product ID as a string."
+      },
+      "handle": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "vendor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "productType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "priceMin": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Lowest valid variant price in the storefront currency."
+      },
+      "priceMax": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "compareAtPriceMax": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "discountPercentMax": {
+        "type": "number",
+        "description": "Largest percentage off the compare-at price of the same variant, rounded to two decimals."
+      },
+      "onSale": {
+        "type": "boolean"
+      },
+      "available": {
+        "type": "boolean"
+      },
+      "variantCount": {
+        "type": "integer"
+      },
+      "availableVariantCount": {
+        "type": "integer"
+      },
+      "variants": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Shopify variant ID as a string."
+            },
+            "title": {
+              "type": "string"
+            },
+            "sku": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "price": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "compareAtPrice": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "available": {
+              "type": "boolean"
+            },
+            "option1": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "option2": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "option3": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "grams": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "requiresShipping": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "sku",
+            "price",
+            "compareAtPrice",
+            "available",
+            "option1",
+            "option2",
+            "option3",
+            "grams",
+            "requiresShipping"
+          ]
+        }
+      },
+      "primaryImageUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "imageUrls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "descriptionText": {
+        "type": "string",
+        "description": "Plain-text product description when enabled."
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "storeDomain",
+      "storeName",
+      "currency",
+      "productId",
+      "handle",
+      "title",
+      "url",
+      "vendor",
+      "productType",
+      "tags",
+      "priceMin",
+      "priceMax",
+      "compareAtPriceMax",
+      "discountPercentMax",
+      "onSale",
+      "available",
+      "variantCount",
+      "availableVariantCount",
+      "primaryImageUrl",
+      "imageUrls",
+      "createdAt",
+      "updatedAt",
+      "publishedAt",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Catalog and pricing",
+      "transformation": {
+        "fields": [
+          "title",
+          "storeDomain",
+          "vendor",
+          "currency",
+          "priceMin",
+          "priceMax",
+          "discountPercentMax",
+          "onSale",
+          "available",
+          "variantCount",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

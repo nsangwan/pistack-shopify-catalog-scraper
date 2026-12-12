@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+storage/
+apify_storage/
+.env
+.env.*
+.DS_Store
+*.log

@@ -1,0 +1,37 @@
+{
+  "name": "pistack-shopify-catalog-scraper",
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "test": "vitest run",
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "smoke": "tsx scripts/smoke.ts",
+    "dev": "tsx src/main.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nsangwan/pistack-shopify-catalog-scraper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nsangwan/pistack-shopify-catalog-scraper/issues"
+  },
+  "homepage": "https://github.com/nsangwan/pistack-shopify-catalog-scraper#readme",
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0"
+  },
+  "private": true,
+  "dependencies": {
+    "apify": "^3.8.0",
+    "htmlparser2": "^10.1.0",
+    "ipaddr.js": "^2.5.0",
+    "undici": "^7.30.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

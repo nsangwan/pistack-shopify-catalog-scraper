@@ -1,0 +1,128 @@
+{
+  "title": "Shopify catalog scraper",
+  "description": "Extract products and pricing from one or more public Shopify storefronts.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "stores": {
+      "title": "Shopify stores",
+      "type": "array",
+      "description": "Enter public Shopify storefront domains or URLs, one per entry.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "default": [
+        "https://allbirds.com",
+        "https://gymshark.com"
+      ],
+      "prefill": [
+        "https://allbirds.com",
+        "https://gymshark.com"
+      ]
+    },
+    "collectionHandles": {
+      "title": "Collection handles",
+      "type": "array",
+      "description": "Restrict each store to these collection handles, such as running-shoes. Leave empty for the full catalog.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "searchQuery": {
+      "title": "Search products",
+      "type": "string",
+      "description": "Match a case-insensitive substring in the title, handle, vendor, product type, tags, or description.",
+      "editor": "textfield"
+    },
+    "vendors": {
+      "title": "Vendors",
+      "type": "array",
+      "description": "Keep products matching any listed vendor, ignoring case.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "title": "Tags",
+      "type": "array",
+      "description": "Keep products with any listed tag, ignoring case.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inStockOnly": {
+      "title": "In stock only",
+      "type": "boolean",
+      "description": "Keep products with at least one available variant.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "onSaleOnly": {
+      "title": "On sale only",
+      "type": "boolean",
+      "description": "Keep products with at least one variant priced below its compare-at price.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "minPrice": {
+      "title": "Minimum price",
+      "type": "number",
+      "description": "Minimum allowed starting price in the storefront currency, inclusive.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "maxPrice": {
+      "title": "Maximum price",
+      "type": "number",
+      "description": "Maximum allowed starting price in the storefront currency, inclusive.",
+      "editor": "number",
+      "minimum": 0
+    },
+    "includeDescription": {
+      "title": "Include descriptions",
+      "type": "boolean",
+      "description": "Include plain-text product descriptions.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeVariants": {
+      "title": "Include variants",
+      "type": "boolean",
+      "description": "Include variant details such as SKU, prices, options, and shipping flags.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxProductsPerStore": {
+      "title": "Maximum products per store",
+      "type": "integer",
+      "description": "Stop writing matching products for a store at this limit.",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1000
+    },
+    "maxTotalProducts": {
+      "title": "Maximum products per run",
+      "type": "integer",
+      "description": "Stop the run after writing this many matching products across all storefronts.",
+      "editor": "number",
+      "minimum": 1,
+      "default": 5000
+    },
+    "concurrency": {
+      "title": "Concurrent stores",
+      "type": "integer",
+      "description": "Maximum number of storefronts to process at once.",
+      "editor": "number",
+      "minimum": 1,
+      "default": 4
+    }
+  },
+  "required": [
+    "stores"
+  ]
+}

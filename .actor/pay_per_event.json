@@ -1,0 +1,19 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "actor-start": {
+        "eventTitle": "Actor start",
+        "eventDescription": "Charged once per run when the budget covers the start event.",
+        "eventPriceUsd": 0.001,
+        "isOneTimeEvent": true
+      },
+      "product-extracted": {
+        "eventTitle": "Product extracted",
+        "eventDescription": "One charge for each unique Shopify product written to the dataset, including its variants.",
+        "eventPriceUsd": 0.0008,
+        "isPrimaryEvent": true
+      }
+    }
+  }
+}
